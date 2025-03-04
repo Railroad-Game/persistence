@@ -1,0 +1,85 @@
+[reflector]
+host = "ws://localhost:3001"
+
+# IDENTIFIER
+[[messageRules]]
+kind = "ENTERS"
+description = "Indicates a client is entering the game"
+
+[[messageRules]]
+kind = "LEAVES"
+description = "Indicates a client is leaving the game"
+
+# JOUER
+[[messageRules]]
+kind = "THROWS"
+description = "Indicates dice have been thrown"
+
+[messageRules.parameters.tuile]
+regex = "^(H|S|R|Sc)$"
+
+[[messageRules]]
+kind = "PLACES"
+description = "Indicates a tile is placed on the board"
+
+[messageRules.parameters.tile]
+allowedValues = ["H", "S", "R", "Sc", "HR", "RR", "SHR", "SR", "SS"]
+
+[messageRules.parameters.orientation]
+allowedValues = ["SFIL", "LFIL", "RFIL", "UFIL"]
+
+[messageRules.parameters.cell]
+regex = "^[A-G][1-7]$"
+minLength = 2
+maxLength = 2
+
+[[messageRules]]
+kind = "YIELDS"
+description = "Indicates a client is done playing the round"
+
+# JUGER
+[[messageRules]]
+kind = "SCORES"
+description = "Indicates a player is attributing a score"
+
+[messageRules.parameters.rank]
+regex = "^[0-9_]+$"
+minLength = 1
+
+[messageRules.parameters.score]
+allowedValues = ["N", "H", "R", "C", "X", "E", "TOTAL"]
+
+[messageRules.parameters.points]
+regex = "^[0-9_]+$"
+
+[[messageRules]]
+kind = "BLAMES"
+description = "Indicates a player is contesting a message"
+
+[messageRules.parameters.rank]
+regex = "^[0-9_]+$"
+
+# ORGANISER
+[[messageRules]]
+kind = "GRANTS"
+description = "Indicates a player is granting another player the permission to send a message"
+
+[messageRules.parameters.id2]
+# voir comment on définit l'identifiant
+
+[messageRules.parameters.type]
+allowedValues = ["THROWS", "SCORES", "BLAMES"]
+
+[[messageRules]]
+kind = "AGREES"
+description = "Indicates a player is selecting a game variant"
+
+[messageRules.parameters.rules]
+regex = "^(classic|((rivers|lakes|specialBuildings)(\\s+(rivers|lakes|specialBuildings)){0,2}))$"
+
+[[messageRules]]
+kind = "ELECTS"
+description = "Indicates a player is electing the players"
+
+[messageRules.parameters.players]
+# pouvoir mettre plusieurs joueurs
