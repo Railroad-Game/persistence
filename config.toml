@@ -1,5 +1,8 @@
 [reflector]
-host = "ws://localhost:3001"
+host = "ws://localhost:3000"
+
+[messagePrefix]
+type = "String"
 
 # IDENTIFIER
 [[messageRules]]
@@ -16,22 +19,24 @@ kind = "THROWS"
 description = "Indicates dice have been thrown"
 
 [messageRules.parameters.tuile]
-regex = "^(H|S|R|Sc)$"
+regex = "^\\s*(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS)(\\s+(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS))*\\s*$"
+allowsMultipleValues = true
 
 [[messageRules]]
 kind = "PLACES"
 description = "Indicates a tile is placed on the board"
 
 [messageRules.parameters.tile]
-allowedValues = ["H", "S", "R", "Sc", "HR", "RR", "SHR", "SR", "SS"]
+index = 1
+regex = "^(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS)$"
 
 [messageRules.parameters.orientation]
-allowedValues = ["SFIL", "LFIL", "RFIL", "UFIL"]
+index = 2
+regex = "^(S|L|R|U|F|FL|FR|FU)$"
 
 [messageRules.parameters.cell]
+index = 3
 regex = "^[A-G][1-7]$"
-minLength = 2
-maxLength = 2
 
 [[messageRules]]
 kind = "YIELDS"
@@ -43,13 +48,16 @@ kind = "SCORES"
 description = "Indicates a player is attributing a score"
 
 [messageRules.parameters.rank]
+index = 1
 regex = "^[0-9_]+$"
-minLength = 1
 
 [messageRules.parameters.score]
-allowedValues = ["N", "H", "R", "C", "X", "E", "TOTAL"]
+index = 2
+regex = "^(N|H|R|C|X|E|TOTAL)$"
+maxLength = 1
 
 [messageRules.parameters.points]
+index = 3
 regex = "^[0-9_]+$"
 
 [[messageRules]]
@@ -65,10 +73,12 @@ kind = "GRANTS"
 description = "Indicates a player is granting another player the permission to send a message"
 
 [messageRules.parameters.id2]
-# voir comment on définit l'identifiant
+index = 1
+regex = "^[a-zA-Z0-9]+$"
 
 [messageRules.parameters.type]
-allowedValues = ["THROWS", "SCORES", "BLAMES"]
+index = 2
+regex = "^(THROWS|SCORES|BLAMES)$"
 
 [[messageRules]]
 kind = "AGREES"
@@ -76,10 +86,13 @@ description = "Indicates a player is selecting a game variant"
 
 [messageRules.parameters.rules]
 regex = "^(classic|((rivers|lakes|specialBuildings)(\\s+(rivers|lakes|specialBuildings)){0,2}))$"
+allowsMultipleValues = true
 
 [[messageRules]]
 kind = "ELECTS"
 description = "Indicates a player is electing the players"
 
 [messageRules.parameters.players]
-# pouvoir mettre plusieurs joueurs
+regex = "^[a-zA-Z0-9]+$"
+allowsMultipleValues = true
+

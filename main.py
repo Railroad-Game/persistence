@@ -154,8 +154,8 @@ async def run(manager: ReflectorManager):
         console.print(
             Panel.fit(
                 Pretty(SESSION_CACHE.to_dict()),
-                title="[bold magenta]Session[/bold magenta]", 
-                box=box.ASCII2
+                title="[bold magenta]Session[/bold magenta]",
+                box=box.ASCII2,
             )
         )
 
