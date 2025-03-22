@@ -2,6 +2,18 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## 0.0.2 - 2025-03-22
+#### Bug Fixes
+- update toml and sdk py version - (51f9d9c) - Hugo Deherripon
+#### Continuous Integration
+- run test in ci - (e31b8d1) - Angel Turpin
+#### Miscellaneous Chores
+- **(version)** 0.0.1 - (cf64730) - Angel Turpin
+#### Tests
+- write a complete integration test plan - (896b69e) - Angel Turpin
+
+- - -
+
 ## 0.0.1 - 2025-03-18
 #### Features
 - persit game actions in realtime - (f2e7a3c) - Angel Turpin
