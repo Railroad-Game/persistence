@@ -1,0 +1,22 @@
+stages:
+  - test
+  - build
+
+.common_script: &common_script
+  - pip install --no-cache-dir uv
+  - echo "CI_JOB_TOKEN is set to $CI_JOB_TOKEN"
+  - git config --global url."https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab-etu.fil.univ-lille.fr".insteadOf "https://gitlab-etu.fil.univ-lille.fr"
+  - uv sync --dev --index https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab-etu.fil.univ-lille.fr/api/v4/projects/53053/packages/pypi/simple
+
+test:
+  stage: test
+  image: python:${PYTHON_VERSION}
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.10", "3.11", "3.12", "3.13"]
+  script:
+    - *common_script
+    - uv run pytest
+  artifacts:
+    paths:
+      - ./site/coverage

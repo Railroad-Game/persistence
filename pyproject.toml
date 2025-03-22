@@ -17,6 +17,7 @@ dependencies = [
 reflector-sdk-py = { git = "https://gitlab-etu.fil.univ-lille.fr/projet_railroad/reflector-sdk-py" }
 
 [tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 pythonpath = "."
 addopts = [
   "--import-mode=importlib",
