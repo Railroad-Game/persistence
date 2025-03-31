@@ -11,6 +11,7 @@ dependencies = [
   "orjson>=3.10.15",
   "reflector-sdk-py",
   "rich>=13.9.4",
+  "uvloop>=0.21.0",
 ]
 
 [tool.uv.sources]

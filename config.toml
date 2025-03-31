@@ -1,8 +1,9 @@
 [reflector]
-host = "ws://localhost:3000"
+host = "ws://0.0.0.0:3001"
 
-[messagePrefix]
-type = "String"
+# no write, but can read all
+[operation]
+write = []
 
 # IDENTIFIER
 [[messageRules]]
@@ -19,7 +20,10 @@ kind = "THROWS"
 description = "Indicates dice have been thrown"
 
 [messageRules.parameters.tuile]
-regex = "^\\s*(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS)(\\s+(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS))*\\s*$"
+regex = """(?i)^\\s*\
+(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS)\
+(\\s+(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS))*\
+\\s*$"""
 allowsMultipleValues = true
 
 [[messageRules]]
@@ -28,11 +32,11 @@ description = "Indicates a tile is placed on the board"
 
 [messageRules.parameters.tile]
 index = 1
-regex = "^(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS)$"
+regex = "(?i)^(H|Hj|Hc|R|Rj|Rc|S|Sc|HR|HH|SH|SHR|RR|SR|SS)$"
 
 [messageRules.parameters.orientation]
 index = 2
-regex = "^(S|L|R|U|F|FL|FR|FU)$"
+regex = "(?i)^(S|L|R|U|F|FL|FR|FU)$"
 
 [messageRules.parameters.cell]
 index = 3
@@ -53,12 +57,12 @@ regex = "^[0-9_]+$"
 
 [messageRules.parameters.score]
 index = 2
-regex = "^(N|H|R|C|X|E|TOTAL)$"
+regex = "(?i)^(N|H|R|C|X|E|TOTAL)$"
 maxLength = 1
 
 [messageRules.parameters.points]
 index = 3
-regex = "^[0-9_]+$"
+regex = "^[1-9][0-9]*$"
 
 [[messageRules]]
 kind = "BLAMES"
@@ -85,7 +89,11 @@ kind = "AGREES"
 description = "Indicates a player is selecting a game variant"
 
 [messageRules.parameters.rules]
-regex = "^(classic|((rivers|lakes|specialBuildings)(\\s+(rivers|lakes|specialBuildings)){0,2}))$"
+regex = """(?i)^\
+(?:classic|\
+(rivers|lakes|special)\
+(?:\\s(?!\\1)(?:(rivers|lakes|special))\
+(?:\\s(?!\\1|\\2)(?:rivers|lakes|special))?)?)$"""
 allowsMultipleValues = true
 
 [[messageRules]]
@@ -93,6 +101,5 @@ kind = "ELECTS"
 description = "Indicates a player is electing the players"
 
 [messageRules.parameters.players]
-regex = "^[a-zA-Z0-9]+$"
+regex = "^[a-zA-Z0-9]+( [a-zA-Z0-9]+)*$"
 allowsMultipleValues = true
-

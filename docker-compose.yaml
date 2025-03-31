@@ -1,0 +1,23 @@
+services:
+  persistence:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GITLAB_TOKEN: ${GITLAB_TOKEN}
+    environment:
+      - GITLAB_TOKEN=${GITLAB_TOKEN}
+    command: ["uv", "run", "python", "main.py"]
+    volumes:
+      - railroad:/app
+    networks:
+      - bridge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+networks:
+  bridge:
+    driver: bridge
+
+volumes:
+  railroad:
+    driver: local
