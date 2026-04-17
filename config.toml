@@ -1,5 +1,5 @@
 [reflector]
-host = "ws://0.0.0.0:3001"
+host = "ws://0.0.0.0:3000"
 
 # no write, but can read all
 [operation]
